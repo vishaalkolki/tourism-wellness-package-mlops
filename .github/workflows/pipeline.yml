@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - run: pip install huggingface_hub pandas scikit-learn xgboost mlflow joblib
+      - run: pip install huggingface_hub pandas scikit-learn==1.6.1 xgboost==3.0.2 mlflow==2.22.0 joblib
       - env:
           HF_TOKEN: ${{ secrets.GL_MLOPS_HF }}
         run: python tourism_master/model_building/train.py
