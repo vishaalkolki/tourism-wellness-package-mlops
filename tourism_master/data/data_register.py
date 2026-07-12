@@ -3,7 +3,7 @@ import os
 from huggingface_hub import HfApi, create_repo
 from huggingface_hub.utils import RepositoryNotFoundError
 
-HF_TOKEN = os.getenv("GL_MLOPS_HF")
+HF_TOKEN = os.getenv("HF_TOKEN")
 DATASET_REPO_ID = "kolkivishal/GL-containerisation-data"
 REPO_TYPE = "dataset"
 

@@ -16,7 +16,7 @@ jobs:
           python-version: "3.10"
       - run: pip install huggingface_hub pandas
       - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.GL_MLOPS_HF }}
         run: python tourism_master/data/data_register.py
 
   data-prep:
@@ -29,7 +29,7 @@ jobs:
           python-version: "3.10"
       - run: pip install huggingface_hub pandas scikit-learn
       - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.GL_MLOPS_HF }}
         run: python tourism_master/model_building/data_prep.py
 
   train-model:
@@ -42,7 +42,7 @@ jobs:
           python-version: "3.10"
       - run: pip install huggingface_hub pandas scikit-learn xgboost mlflow joblib
       - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.GL_MLOPS_HF }}
         run: python tourism_master/model_building/train.py
 
   deploy:
@@ -55,5 +55,5 @@ jobs:
           python-version: "3.10"
       - run: pip install huggingface_hub
       - env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.GL_MLOPS_HF }}
         run: python tourism_master/deployment/hosting.py
