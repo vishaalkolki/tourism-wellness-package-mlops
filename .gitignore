@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+mlruns/
+mlruns_v2/
+tourism_master/model_building/artifacts/
+tourism_master/model_building/data/
+.env

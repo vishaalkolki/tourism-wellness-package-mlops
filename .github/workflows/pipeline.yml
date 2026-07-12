@@ -1,0 +1,59 @@
+name: Tourism MLOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  register-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install huggingface_hub pandas
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tourism_master/data/data_register.py
+
+  data-prep:
+    needs: register-data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install huggingface_hub pandas scikit-learn
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tourism_master/model_building/data_prep.py
+
+  train-model:
+    needs: data-prep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install huggingface_hub pandas scikit-learn xgboost mlflow joblib
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tourism_master/model_building/train.py
+
+  deploy:
+    needs: train-model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install huggingface_hub
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tourism_master/deployment/hosting.py
